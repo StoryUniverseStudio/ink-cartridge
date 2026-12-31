@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "ink-cartridge",
+  "title": "Ink cartridge",
+  "description": "One adjustable ink cartridge for Blender, for the inside of an inkjet printer.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/ink-cartridge",
+  "tags": ["2000s", "cartridge", "computer", "electronics", "ink", "printer"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "presets": [{"id": "ink-cartridge", "name": "Ink cartridge", "offer": {"kind": "node_group", "name": "Ink cartridge"}, "settings": {"Seed": 1}}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Ink cartridge",
+        "kind": "node_group",
+        "file": "Ink cartridge.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.034, "min": 0.01, "max": 0.06},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.046, "min": 0.02, "max": 0.09, "description": "Front to back"},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.042, "min": 0.02, "max": 0.09},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Body", "Label", "Marker", "Film", "Contacts", "Head"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Ink cartridge", "kind": "object", "file": "Ink cartridge.blend"}
+    ]
+  }
+}
